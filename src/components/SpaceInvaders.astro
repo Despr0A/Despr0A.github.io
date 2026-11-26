@@ -1,4 +1,4 @@
-<section class="arcade" aria-label="互动小游戏">
+<section aria-label="互动小游戏">
 	<space-invaders>
 		<div class="scoreboard" aria-label="游戏数据">
 			<span>得分 <b data-score>0000</b></span><span>波次 <b data-wave>1</b></span>
@@ -23,7 +23,6 @@
 </section>
 
 <style>
-	.arcade { margin-top: 48px; padding-top: 28px; border-top: 1px solid hsl(var(--border)); }
 	space-invaders { display: block; overflow: hidden; border: 1px solid #334551; border-radius: 16px; background: #101b25; color: #d8e8ee; }
 	.scoreboard { display: flex; justify-content: space-between; gap: 8px; padding: 14px 20px; border-bottom: 1px solid #283c48; color: #a4bac5; font-size: 0.8rem; }
 	.scoreboard b { margin-left: 6px; color: #bbefdc; font-family: Consolas, monospace; font-variant-numeric: tabular-nums; }
@@ -56,6 +55,7 @@
 <script>
 	class SpaceInvaders extends HTMLElement {
 		connectedCallback() {
+			this.controller = new AbortController();
 			const canvas = this.querySelector('canvas')!;
 			const context = canvas.getContext('2d');
 			if (!context) return;
@@ -171,6 +171,7 @@
 				if (state === 'playing') this.frame = requestAnimationFrame(tick);
 			};
 			const beginGame = (reset: boolean) => {
+				if (this.closest('[inert]') || document.hidden) return;
 				cancelAnimationFrame(this.frame);
 				if (reset) { score = 0; wave = 1; spawnWave(); }
 				clearInput(); state = 'playing'; overlay.hidden = true; pause.disabled = false;
@@ -209,6 +210,7 @@
 				}, { signal });
 			});
 			window.addEventListener('blur', setPaused, { signal });
+			this.addEventListener('arcade-visibility', event => { if (!(event as CustomEvent<boolean>).detail) setPaused(); }, { signal });
 			document.addEventListener('visibilitychange', () => { if (document.hidden) setPaused(); }, { signal });
 			this.addEventListener('focusout', event => { if (!this.contains(event.relatedTarget as Node | null)) setPaused(); }, { signal });
 			this.observer = new IntersectionObserver(entries => { if (!entries[0].isIntersecting) setPaused(); });

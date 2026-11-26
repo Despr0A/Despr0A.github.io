@@ -1,0 +1,52 @@
+---
+import SpaceInvaders from './SpaceInvaders.astro';
+import TrafficSandbox from './TrafficSandbox.astro';
+---
+
+<home-arcade class="arcade" aria-label="休息一下">
+	<div class="arcade-heading">
+		<h2>休息一下</h2>
+		<div class="mode-switch" role="group" aria-label="切换小游戏">
+			<button type="button" aria-pressed="false" aria-controls="arcade-game" data-mode="game">小游戏</button>
+			<button type="button" aria-pressed="true" aria-controls="arcade-traffic" data-mode="traffic">车流沙盒</button>
+		</div>
+	</div>
+	<div class="panels">
+		<div id="arcade-game" class="panel" data-panel="game" aria-hidden="true" inert><SpaceInvaders /></div>
+		<div id="arcade-traffic" class="panel" data-panel="traffic"><TrafficSandbox /></div>
+	</div>
+</home-arcade>
+
+<style>
+	.arcade { display: block; margin-top: 48px; padding-top: 28px; border-top: 1px solid hsl(var(--border)); }
+	.arcade-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+	h2 { margin: 0; font-size: 1rem; }
+	.mode-switch { display: flex; gap: 4px; padding: 4px; border: 1px solid hsl(var(--border)); border-radius: 12px; background: hsl(var(--background)); }
+	button { min-height: 44px; padding: 6px 14px; border: 0; background: transparent; font-size: 0.85rem; color: hsl(var(--muted-foreground)); }
+	button[aria-pressed='true'] { background: hsl(var(--card)); color: hsl(var(--foreground)); box-shadow: 0 1px 5px #00000012; }
+	.panels { display: grid; }
+	.panel { grid-area: 1 / 1; min-width: 0; }
+	.panel[inert] { visibility: hidden; pointer-events: none; }
+</style>
+
+<script>
+	class HomeArcade extends HTMLElement {
+		controller = new AbortController();
+		connectedCallback() {
+			this.controller = new AbortController();
+			this.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(button => {
+				button.addEventListener('click', () => {
+					this.querySelectorAll('[data-mode]').forEach(tab => tab.setAttribute('aria-pressed', String(tab === button)));
+					this.querySelectorAll<HTMLElement>('[data-panel]').forEach(panel => {
+						const active = panel.dataset.panel === button.dataset.mode;
+						panel.inert = !active;
+						panel.setAttribute('aria-hidden', String(!active));
+						panel.querySelector('space-invaders, traffic-sandbox')?.dispatchEvent(new CustomEvent('arcade-visibility', { detail: active }));
+					});
+				}, { signal: this.controller.signal });
+			});
+		}
+		disconnectedCallback() { this.controller.abort(); }
+	}
+	customElements.define('home-arcade', HomeArcade);
+</script>
