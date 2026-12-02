@@ -1,55 +1,51 @@
 <section aria-label="互动小游戏">
 	<space-invaders>
-		<div class="scoreboard" aria-label="游戏数据">
-			<span>得分 <b data-score>0000</b></span><span>波次 <b data-wave>1</b></span>
-		</div>
 		<div class="screen">
-			<canvas width="640" height="420" tabindex="0" aria-label="纸飞机射击游戏画面" aria-describedby="arcade-help">你的浏览器不支持 Canvas 游戏。</canvas>
+			<canvas width="640" height="420" tabindex="0" aria-label="纸飞机射击游戏画面" aria-describedby="arcade-help"></canvas>
+			<div class="scoreboard">
+				<span class="sr-only">得分 </span><b data-score>0000</b>
+				<span class="sr-only">波次 <span data-wave>1</span></span>
+			</div>
 			<div class="overlay">
-				<h3 data-title>休息一下</h3>
-				<p data-message>击中得分，漏掉扣分，慢慢玩就好。</p>
-				<button type="button" data-start disabled>开始游戏</button>
+				<button type="button" data-start aria-label="开始游戏" disabled>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z" /></svg>
+				</button>
 			</div>
 		</div>
-		<div class="controls">
-			<div class="move-controls"><button type="button" data-control="left" aria-label="向左移动">←</button><button type="button" data-control="right" aria-label="向右移动">→</button></div>
-			<div class="session-controls"><button type="button" data-pause disabled>暂停</button><button type="button" data-restart disabled>重新开始</button></div>
-			<button type="button" data-control="fire" class="fire">发射 <span aria-hidden="true">↑</span></button>
+		<div class="controls" hidden>
+			<div class="move-controls">
+				<button type="button" data-control="left" aria-label="向左移动"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" /></svg></button>
+				<button type="button" data-control="right" aria-label="向右移动"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></button>
+			</div>
+			<div class="session-controls">
+				<button type="button" data-pause aria-label="暂停" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" /></svg></button>
+				<button type="button" data-restart aria-label="重新开始"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7" /></svg></button>
+			</div>
+			<button type="button" data-control="fire" aria-label="发射"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-6 6 6-6 6 6" /></svg></button>
 		</div>
-		<p id="arcade-help" class="help">← → / A D 移动 · 空格射击 · P 暂停<br />手机可按住下方按钮移动和连发。</p>
+		<p id="arcade-help" class="sr-only">方向键或 A、D 移动，空格射击，P 暂停。触屏可按住按钮移动和连发。</p>
 		<p class="sr-only" role="status" data-announcement></p>
-		<noscript><p class="help">启用 JavaScript 后即可开始游戏。</p></noscript>
+		<noscript><p class="sr-only">启用 JavaScript 后即可开始游戏。</p></noscript>
 	</space-invaders>
 </section>
 
 <style>
 	space-invaders { display: block; overflow: hidden; border: 1px solid #334551; border-radius: 16px; background: #101b25; color: #d8e8ee; }
-	.scoreboard { display: flex; justify-content: space-between; gap: 8px; padding: 14px 20px; border-bottom: 1px solid #283c48; color: #a4bac5; font-size: 0.8rem; }
-	.scoreboard b { margin-left: 6px; color: #bbefdc; font-family: Consolas, monospace; font-variant-numeric: tabular-nums; }
 	.screen { position: relative; background: #0a121c; }
+	.scoreboard { position: absolute; top: 10px; right: 14px; z-index: 1; pointer-events: none; color: #bbefdc; font: 0.8rem Consolas, monospace; font-variant-numeric: tabular-nums; }
 	canvas { display: block; width: 100%; height: auto; }
 	canvas:focus-visible { outline: 2px solid #a7e7d0; outline-offset: -3px; }
-	.overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; background: #0a121cce; text-align: center; }
-	.overlay[hidden] { display: none; }
-	.overlay h3 { font-size: clamp(1rem, 3vw, 1.6rem); margin-bottom: 8px; color: #eef8f8; }
-	.overlay p { color: #b2c4cf; font-size: 0.85rem; margin-bottom: 18px; }
-	button { min-width: 44px; min-height: 44px; padding: 8px 18px; border: 1px solid #415966; border-radius: 8px; background: #1c2e3a; color: #d8e8ee; white-space: nowrap; }
+	.overlay { position: absolute; inset: 0; display: grid; place-items: center; background: #0a121c80; }
+	.overlay[hidden], .controls[hidden] { display: none; }
+	button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #d8e8ee; }
+	svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 	button:hover:not(:disabled), button:active:not(:disabled) { background: #304c59; }
 	button:focus-visible { outline-color: #a7e7d0; outline-offset: -3px; }
 	button:disabled { cursor: default; opacity: 0.45; }
-	[data-start], .fire { background: #b7e8d5; color: #122c28; border-color: #b7e8d5; font-weight: 600; }
-	[data-start]:hover:not(:disabled), .fire:active:not(:disabled), .fire:hover:not(:disabled) { background: #d1f4e7; }
-	.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 16px 20px 8px; }
-	.move-controls, .session-controls { display: flex; gap: 8px; }
+	[data-start] { border: 1px solid currentColor; border-radius: 50%; background: #101b25; }
+	.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 4px 8px; }
+	.move-controls, .session-controls { display: flex; }
 	[data-control] { touch-action: none; user-select: none; -webkit-user-select: none; }
-	.help { padding: 0 16px; margin: 8px 0 16px; text-align: center; color: #a4bac5; font-size: 0.75rem; }
-	@media (max-width: 450px) {
-		.scoreboard { padding: 12px; font-size: 0.7rem; }
-		.controls { padding-inline: 10px; }
-		.session-controls { order: 1; flex-basis: 100%; justify-content: center; }
-		button { padding-inline: 10px; font-size: 0.85rem; }
-		.overlay p { margin-bottom: 12px; font-size: 0.75rem; }
-	}
 </style>
 
 <script>
@@ -61,6 +57,7 @@
 			if (!context) return;
 			const ctx = context;
 			const overlay = this.querySelector<HTMLElement>('.overlay')!;
+			const controls = this.querySelector<HTMLElement>('.controls')!;
 			const start = this.querySelector<HTMLButtonElement>('[data-start]')!;
 			const pause = this.querySelector<HTMLButtonElement>('[data-pause]')!;
 			const restart = this.querySelector<HTMLButtonElement>('[data-restart]')!;
@@ -128,17 +125,13 @@
 				ctx.beginPath(); ctx.moveTo(player.x + 14, player.y + 2); ctx.lineTo(player.x + 14, player.y + 14); ctx.stroke();
 				shots.forEach(shot => { ctx.fillStyle = shot.color; ctx.fillRect(shot.x, shot.y, shot.w, shot.h); });
 			};
-			const showOverlay = (title: string, message: string, button: string) => {
-				this.querySelector('[data-title]')!.textContent = title;
-				this.querySelector('[data-message]')!.textContent = message;
-				start.textContent = button; overlay.hidden = false;
-				announcement.textContent = `${title} ${message}`;
-			};
 			const setPaused = () => {
 				if (state !== 'playing') return;
 				state = 'paused'; clearInput(); cancelAnimationFrame(this.frame);
 				pause.disabled = true;
-				showOverlay('已暂停', '准备好后继续。', '继续游戏');
+				start.ariaLabel = '继续游戏';
+				overlay.hidden = false;
+				announcement.textContent = '已暂停';
 			};
 			const update = (dt: number) => {
 				cooldown -= dt;
@@ -174,13 +167,13 @@
 				if (this.closest('[inert]') || document.hidden) return;
 				cancelAnimationFrame(this.frame);
 				if (reset) { score = 0; wave = 1; spawnWave(); }
-				clearInput(); state = 'playing'; overlay.hidden = true; pause.disabled = false;
+				clearInput(); state = 'playing'; overlay.hidden = true; controls.hidden = false; pause.disabled = false;
 				announcement.textContent = `第 ${wave} 波，游戏开始`;
 				canvas.focus({ preventScroll: true }); lastTime = performance.now();
 				draw();
 				this.frame = requestAnimationFrame(tick);
 			};
-			start.disabled = false; restart.disabled = false;
+			start.disabled = false;
 			start.addEventListener('click', () => {
 				if (state !== 'playing') beginGame(state === 'ready');
 			}, { signal });

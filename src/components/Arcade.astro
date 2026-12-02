@@ -3,30 +3,28 @@ import SpaceInvaders from './SpaceInvaders.astro';
 import TrafficSandbox from './TrafficSandbox.astro';
 ---
 
-<home-arcade class="arcade" aria-label="休息一下">
-	<div class="arcade-heading">
-		<h2>休息一下</h2>
-		<div class="mode-switch" role="group" aria-label="切换小游戏">
-			<button type="button" aria-pressed="false" aria-controls="arcade-game" data-mode="game">小游戏</button>
-			<button type="button" aria-pressed="true" aria-controls="arcade-traffic" data-mode="traffic">车流沙盒</button>
-		</div>
+<home-arcade class="arcade">
+	<div class="mode-switch" role="group" aria-label="切换互动">
+		<button type="button" aria-label="纸飞机" aria-pressed="false" aria-controls="arcade-game" data-mode="game">
+			<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 18-7-7 18-3-8-8-3Zm8 3L21 3" /></svg>
+		</button>
+		<button type="button" aria-label="车流" aria-pressed="true" aria-controls="arcade-traffic" data-mode="traffic">
+			<svg viewBox="0 0 24 24" aria-hidden="true">
+				<path d="m4 11 2-6h12l2 6M4 11h16v7H4zM6 18v2m12-2v2M7 14h2m6 0h2" />
+			</svg>
+		</button>
 	</div>
-	<div class="panels">
-		<div id="arcade-game" class="panel" data-panel="game" aria-hidden="true" inert><SpaceInvaders /></div>
-		<div id="arcade-traffic" class="panel" data-panel="traffic"><TrafficSandbox /></div>
-	</div>
+	<div id="arcade-game" data-panel="game" aria-hidden="true" inert><SpaceInvaders /></div>
+	<div id="arcade-traffic" data-panel="traffic"><TrafficSandbox /></div>
 </home-arcade>
 
 <style>
-	.arcade { display: block; margin-top: 48px; padding-top: 28px; border-top: 1px solid hsl(var(--border)); }
-	.arcade-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-	h2 { margin: 0; font-size: 1rem; }
-	.mode-switch { display: flex; gap: 4px; padding: 4px; border: 1px solid hsl(var(--border)); border-radius: 12px; background: hsl(var(--background)); }
-	button { min-height: 44px; padding: 6px 14px; border: 0; background: transparent; font-size: 0.85rem; color: hsl(var(--muted-foreground)); }
-	button[aria-pressed='true'] { background: hsl(var(--card)); color: hsl(var(--foreground)); box-shadow: 0 1px 5px #00000012; }
-	.panels { display: grid; }
-	.panel { grid-area: 1 / 1; min-width: 0; }
-	.panel[inert] { visibility: hidden; pointer-events: none; }
+	.arcade { display: block; margin-top: 40px; }
+	.mode-switch { display: flex; justify-content: flex-end; gap: 4px; margin-bottom: 8px; }
+	button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: hsl(var(--muted-foreground)); }
+	button:hover, button[aria-pressed='true'] { background: hsl(var(--muted)); color: hsl(var(--foreground)); }
+	svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+	[data-panel][inert] { display: none; }
 </style>
 
 <script>

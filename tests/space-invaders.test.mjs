@@ -34,6 +34,7 @@ function setup() {
 		getContext() { return { fillRect() {}, beginPath() {}, arc() {}, fill() {}, moveTo() {}, lineTo() {}, closePath() {}, stroke() {} }; }
 		focus() {}
 		contains() { return false; }
+		closest() { return null; }
 	}
 	const window = new EventTarget();
 	const document = new EventTarget();
@@ -122,9 +123,11 @@ test('pause clears held inputs and resume preserves progress', () => {
 	assert.equal(game.snapshot.state, 'paused');
 	assert.equal(game.keys.size, 0); assert.equal(game.pointers.size, 0);
 	assert.equal(nodes.get('.overlay').hidden, false);
+	assert.equal(nodes.get('[data-start]').ariaLabel, '继续游戏');
 	start(); assert.equal(game.snapshot.state, 'playing');
 	assert.equal(game.snapshot.enemies.length, 24);
 	assert.equal(nodes.get('.overlay').hidden, true);
+	assert.equal(nodes.get('.controls').hidden, false);
 });
 
 for (const paused of [false, true]) {

@@ -4,25 +4,18 @@
 		<span>路上 <b data-cars>0</b><span class="arrivals">抵达 <b data-arrived>0</b></span></span>
 	</div>
 	<canvas width="640" height="420" role="img" aria-label="自动运行的城市车流沙盒：车辆沿道路行驶，在红灯前排队，绿灯后依次通过路口。">你的浏览器不支持 Canvas。</canvas>
-	<div class="caption">
-		<p>让城市，自己慢慢流动。</p>
-		<span data-motion-note>无需操作 · 路口会自动交替放行</span>
-	</div>
 	<noscript><p class="fallback">启用 JavaScript 后即可观看自动车流。</p></noscript>
 </traffic-sandbox>
 
 <style>
-	traffic-sandbox { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid hsl(var(--border)); border-radius: 16px; background: hsl(var(--background)); color: hsl(var(--foreground)); }
+	traffic-sandbox { display: block; overflow: hidden; border: 1px solid hsl(var(--border)); border-radius: 16px; background: hsl(var(--background)); color: hsl(var(--foreground)); }
 	.scoreboard { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 20px; border-bottom: 1px solid hsl(var(--border)); color: hsl(var(--muted-foreground)); font-size: 0.8rem; }
 	.title { display: flex; align-items: center; gap: 8px; }
 	i { width: 7px; height: 7px; border-radius: 50%; background: #609b85; }
 	b { display: inline-block; min-width: 2ch; margin-left: 6px; color: hsl(var(--foreground)); font-variant-numeric: tabular-nums; font-weight: 500; }
 	.arrivals { margin-left: 18px; }
 	canvas { display: block; width: 100%; height: auto; aspect-ratio: 640 / 420; }
-	.caption { flex: 1; display: flex; min-height: 115px; padding: 20px 12px; flex-direction: column; align-items: center; justify-content: center; border-top: 1px solid hsl(var(--border)); text-align: center; }
-	.caption p { margin: 0 0 5px; font-size: 0.9rem; letter-spacing: 0.12em; }
-	.caption span, .fallback { font-size: 0.75rem; color: hsl(var(--muted-foreground)); }
-	.fallback { text-align: center; }
+	.fallback { text-align: center; font-size: 0.75rem; color: hsl(var(--muted-foreground)); }
 	@media (max-width: 450px) { .scoreboard { padding: 12px; font-size: 0.7rem; } .arrivals { margin-left: 10px; } }
 </style>
 
@@ -47,7 +40,6 @@
 			model.step(22);
 			const count = this.querySelector('[data-cars]')!;
 			const arrived = this.querySelector('[data-arrived]')!;
-			const note = this.querySelector('[data-motion-note]')!;
 			const motion = matchMedia('(prefers-reduced-motion: reduce)');
 			let visible = false, active = !this.closest('[inert]'), lastTime = 0;
 			let dark = document.documentElement.classList.contains('dark');
@@ -109,7 +101,6 @@
 			};
 			const sync = () => {
 				cancelAnimationFrame(this.frame); this.frame = 0;
-				note.textContent = motion.matches ? '已遵循减少动态效果偏好 · 静态小城' : '无需操作 · 路口会自动交替放行';
 				if (visible && active && !document.hidden && !motion.matches) { lastTime = performance.now(); this.frame = requestAnimationFrame(tick); }
 			};
 			this.addEventListener('arcade-visibility', event => { active = (event as CustomEvent<boolean>).detail; sync(); }, { signal });
