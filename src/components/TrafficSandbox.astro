@@ -1,7 +1,6 @@
 <traffic-sandbox>
 	<div class="scoreboard">
-		<span class="title"><i aria-hidden="true"></i> 小城车流</span>
-		<span>路上 <b data-cars>0</b><span class="arrivals">抵达 <b data-arrived>0</b></span></span>
+		路上 <b data-cars>0</b><span class="arrivals">抵达 <b data-arrived>0</b></span>
 	</div>
 	<canvas width="640" height="420" role="img" aria-label="自动运行的城市车流沙盒：车辆沿道路行驶，在红灯前排队，绿灯后依次通过路口。">你的浏览器不支持 Canvas。</canvas>
 	<noscript><p class="fallback">启用 JavaScript 后即可观看自动车流。</p></noscript>
@@ -9,9 +8,7 @@
 
 <style>
 	traffic-sandbox { display: block; overflow: hidden; border: 1px solid hsl(var(--border)); border-radius: 16px; background: hsl(var(--background)); color: hsl(var(--foreground)); }
-	.scoreboard { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 20px; border-bottom: 1px solid hsl(var(--border)); color: hsl(var(--muted-foreground)); font-size: 0.8rem; }
-	.title { display: flex; align-items: center; gap: 8px; }
-	i { width: 7px; height: 7px; border-radius: 50%; background: #609b85; }
+	.scoreboard { text-align: right; padding: 14px 20px; border-bottom: 1px solid hsl(var(--border)); color: hsl(var(--muted-foreground)); font-size: 0.8rem; }
 	b { display: inline-block; min-width: 2ch; margin-left: 6px; color: hsl(var(--foreground)); font-variant-numeric: tabular-nums; font-weight: 500; }
 	.arrivals { margin-left: 18px; }
 	canvas { display: block; width: 100%; height: auto; aspect-ratio: 640 / 420; }
